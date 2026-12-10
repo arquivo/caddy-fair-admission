@@ -4,7 +4,7 @@
 # same Caddy version this module is built/tested against (see go.mod's
 # github.com/caddyserver/caddy/v2 requirement) so the compiled plugin ABI
 # always matches the base Caddy it's embedded into.
-FROM caddy:2.11.4-builder AS builder
+FROM caddy:2.11.9-builder AS builder
 
 WORKDIR /src
 COPY . .
@@ -20,6 +20,6 @@ RUN xcaddy build \
 # Runtime stage: caddy's own minimal runtime image, unchanged except for the
 # custom-built binary swapped in. Inherits the base image's user, entrypoint,
 # and default `caddy run --config /etc/caddy/Caddyfile --adapter caddyfile`.
-FROM caddy:2.11.4
+FROM caddy:2.11.9
 
 COPY --from=builder /src/caddy /usr/bin/caddy
