@@ -1,3 +1,9 @@
+## [3.6.1](https://github.com/arquivo/caddy-fair-admission/compare/v3.6.0...v3.6.1) (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** update Caddy to v2.11.9 ([6ed9171](https://github.com/arquivo/caddy-fair-admission/commit/6ed9171f1bef306ecdca0903f8d13230dc572854))
+
 ## [3.6.0](https://github.com/arquivo/caddy-fair-admission/compare/v3.5.2...v3.6.0) (2026-11-24)
 
 ### Features
