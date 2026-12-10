@@ -1,3 +1,9 @@
+## [3.6.2](https://github.com/arquivo/caddy-fair-admission/compare/v3.6.1...v3.6.2) (2026-12-10)
+
+### Bug Fixes
+
+* **dependabot:** set commit-message on the caddy group ([bda7c7a](https://github.com/arquivo/caddy-fair-admission/commit/bda7c7aae1666ded70bb72984efd628d9e7c7906))
+
 ## [3.6.1](https://github.com/arquivo/caddy-fair-admission/compare/v3.6.0...v3.6.1) (2026-12-10)
 
 ### Bug Fixes
