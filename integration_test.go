@@ -800,6 +800,10 @@ func TestIntegration_Provision_ValidationFailure_ReleasesAcquiredPoolRefs(t *tes
 
 	// Warm up and let any steady-state background goroutines (e.g. from
 	// package init or earlier tests) settle before taking the baseline.
+	// jwkset fetches with http.DefaultClient, so a pooled keep-alive
+	// connection to the JWKS server holds client and server goroutines that
+	// aren't a leak; close idle connections before every count.
+	http.DefaultClient.CloseIdleConnections()
 	runtime.GC()
 	time.Sleep(50 * time.Millisecond)
 	before := runtime.NumGoroutine()
@@ -815,6 +819,7 @@ func TestIntegration_Provision_ValidationFailure_ReleasesAcquiredPoolRefs(t *tes
 	// then retry a few times to absorb scheduler noise before failing.
 	var after int
 	for i := 0; i < 10; i++ {
+		http.DefaultClient.CloseIdleConnections()
 		runtime.GC()
 		time.Sleep(50 * time.Millisecond)
 		after = runtime.NumGoroutine()

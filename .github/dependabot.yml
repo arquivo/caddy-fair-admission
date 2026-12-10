@@ -1,0 +1,34 @@
+version: 2
+
+# Caddy is pinned in two places that must move together: go.mod (the version
+# the module is built and tested against) and the Dockerfile's builder and
+# runtime base images (the version the plugin is compiled into). One
+# multi-ecosystem group bumps both in a single PR, so the image never ships
+# a plugin built against a different Caddy than the one it runs in.
+multi-ecosystem-groups:
+  caddy:
+    schedule:
+      interval: daily
+
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    multi-ecosystem-group: caddy
+    patterns:
+      - github.com/caddyserver/caddy/v2
+    allow:
+      - dependency-name: github.com/caddyserver/caddy/v2
+    commit-message:
+      prefix: fix
+      include: scope
+
+  - package-ecosystem: docker
+    directory: /
+    multi-ecosystem-group: caddy
+    patterns:
+      - caddy
+    allow:
+      - dependency-name: caddy
+    commit-message:
+      prefix: fix
+      include: scope
