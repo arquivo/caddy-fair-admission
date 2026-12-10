@@ -9,6 +9,9 @@ multi-ecosystem-groups:
   caddy:
     schedule:
       interval: daily
+    commit-message:
+      prefix: fix
+      include: scope
 
 updates:
   - package-ecosystem: gomod
@@ -18,9 +21,6 @@ updates:
       - github.com/caddyserver/caddy/v2
     allow:
       - dependency-name: github.com/caddyserver/caddy/v2
-    commit-message:
-      prefix: fix
-      include: scope
 
   - package-ecosystem: docker
     directory: /
@@ -29,6 +29,3 @@ updates:
       - caddy
     allow:
       - dependency-name: caddy
-    commit-message:
-      prefix: fix
-      include: scope
